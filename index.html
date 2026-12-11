@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open Day dell’IIS G. Minzoni. Prova i laboratori di Informatica applicata e scopri i percorsi SIA e SIA 4+2.">
+  <meta name="theme-color" content="#11171b">
+  <title>Informatica applicata al Minzoni · Open Day</title>
+  <link rel="stylesheet" href="assets/deck.css">
+  <script>window.__timelines = {};</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/curriculum-offline.js" defer></script>
+  <script src="assets/curriculum.js" defer></script>
+  <script src="assets/deck.js" defer></script>
+</head>
+<body>
+<div id="presentation" data-composition-id="root" data-root="true" data-width="1440" data-height="900" data-duration="72">
+  <a class="skip-link" href="#deck">Vai alla slide</a>
+  <header class="topbar">
+    <a href="#inizio" class="brand" aria-label="IIS G. Minzoni, copertina">
+      <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>IIS G. MINZONI<small>Giugliano in Campania</small></span>
+    </a>
+    <nav class="shortcuts" aria-label="Sezioni">
+      <a href="#percorsi">Percorsi</a><a href="#progetti">Laboratori</a><a href="#orari">Quadri orari</a>
+    </nav>
+    <button id="index-button" class="icon-button menu-button" type="button" aria-haspopup="dialog" aria-label="Apri indice delle slide">
+      <span class="icon icon-menu" aria-hidden="true"></span><span>Indice</span>
+    </button>
+  </header>
+
+  <script type="application/hyperframes-slideshow+json">
+  {
+    "slides": [
+      {"sceneId":"inizio","startTime":0,"endTime":6,"notes":"Apri con una domanda: se sapeste programmare, cosa costruireste? Raccogli due o tre risposte."},
+      {"sceneId":"binario","startTime":6,"endTime":12,"notes":"Invita qualcuno a comporre 13. Fai notare che 8 + 4 + 1 = 13. Un bit può rappresentare anche lo stato di un pixel."},
+      {"sceneId":"percorsi","startTime":12,"endTime":18,"notes":"Il +2 è un possibile biennio post-diploma in un ITS Academy. Il grafico mostra solo Informatica applicata. Le ore di TIC del biennio sono nei quadri orari."},
+      {"sceneId":"programma","startTime":18,"endTime":24,"notes":"Gli argomenti illustrati sono quelli del SIA quinquennale. Apri i quadri orari per il monte ore di TIC e Informatica applicata."},
+      {"sceneId":"codice","startTime":24,"endTime":30,"notes":"Chiedi cosa dovrebbe succedere con una batteria al 50%. Prova la regola iniziale, correggi il confronto e riprova allo stesso valore."},
+      {"sceneId":"dati","startTime":30,"endTime":36,"notes":"Fai scegliere al pubblico i filtri. Spiega che i record di questa demo sono inventati. Collega la ricerca ai dati di un sito o di un’azienda."},
+      {"sceneId":"arduino","startTime":36,"endTime":42,"notes":"Se disponibile, mostra una scheda Arduino e indica un ingresso e un’uscita. La robotica dipende dal tempo disponibile o da attività extracurricolari."},
+      {"sceneId":"progetti","startTime":42,"endTime":48,"notes":"Per una prova rapida apri Orbite, premi Avvia e trascina dal punto in cui vuoi lanciare un pianeta. Per una seconda demo scegli la pallavolo o la parabola."},
+      {"sceneId":"sbocchi","startTime":48,"endTime":54,"notes":"Usa i giochi come esempi di sistemi: fisica, regole, dati e rete. Collega le stesse competenze alle aziende, all’università e agli ITS Academy."},
+      {"sceneId":"domande","startTime":54,"endTime":60,"notes":"Chiedi quale progetto rifarebbero a modo loro. Apri i quadri orari per le domande delle famiglie."},
+      {"sceneId":"orari","startTime":60,"endTime":66,"notes":"Scegli AFM, SIA o SIA 4+2 per confrontare le materie. Apri i quadri orari completi per le altre discipline e le compresenze."},
+      {"sceneId":"orario42","startTime":66,"endTime":72,"notes":"Per le compresenze del 4+2, apri i quadri completi e seleziona l’anno."}
+    ],
+    "slideSequences":[]
+  }
+  </script>
+
+  <main id="deck" tabindex="-1" aria-label="Presentazione Open Day">
+    <section id="inizio" class="slide cover" data-label="Informatica applicata al Minzoni" data-slide-start="0" aria-labelledby="title-inizio">
+      <div class="slide-inner cover-layout">
+        <div class="cover-copy">
+          <p class="open-day">Open Day <span aria-hidden="true">/</span> SIA e SIA 4+2</p>
+          <h1 id="title-inizio" tabindex="-1"><span class="cover-line">Informatica</span> <span class="cover-line">applicata</span> <span class="cover-line accent">al Minzoni.</span></h1>
+          <p>Programma un satellite, interroga un database o metti un pianeta in orbita. Da quale idea vuoi partire?</p>
+          <a class="button primary" href="#binario">Prova la prima sfida <span class="icon icon-right" aria-hidden="true"></span></a>
+        </div>
+        <figure class="cover-art" aria-label="Pianeta e satellite disegnati con pixel">
+          <canvas id="cover-canvas" width="132" height="112" aria-hidden="true"></canvas>
+          <div class="art-rail"><span>132 × 112 pixel</span><a href="#progetti">Esplora le demo <span class="icon icon-diagonal" aria-hidden="true"></span></a></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="binario" class="slide bit-slide" data-label="La sfida dei bit" data-slide-start="6" aria-labelledby="title-binario">
+      <div class="slide-inner split">
+        <div>
+          <h2 id="title-binario" tabindex="-1">Componi il <em>13.</em></h2>
+          <p class="lede">Un bit può valere 0 oppure 1. Accendi i bit giusti e somma i loro pesi.</p>
+          <a class="text-link" href="demo/binario/index.html" target="_blank" rel="noopener">Apri il laboratorio dei numeri binari <span class="icon icon-diagonal" aria-hidden="true"></span></a>
+        </div>
+        <div class="bit-workbench">
+          <div class="display"><span>Valore decimale</span><output id="bit-result" aria-live="polite">0</output></div>
+          <div id="bits" class="bit-row" role="group" aria-label="Quattro bit da accendere">
+            <button type="button" data-value="8" aria-pressed="false" aria-label="Bit di peso 8"><b>0</b><small>8</small></button>
+            <button type="button" data-value="4" aria-pressed="false" aria-label="Bit di peso 4"><b>0</b><small>4</small></button>
+            <button type="button" data-value="2" aria-pressed="false" aria-label="Bit di peso 2"><b>0</b><small>2</small></button>
+            <button type="button" data-value="1" aria-pressed="false" aria-label="Bit di peso 1"><b>0</b><small>1</small></button>
+          </div>
+          <div class="lab-foot"><p id="bit-feedback" aria-live="polite">Scegli quali bit accendere.</p><button id="bit-reset" type="button" class="quiet">Azzera</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="percorsi" class="slide paper" data-label="SIA e SIA 4+2" data-slide-start="12" aria-labelledby="title-percorsi">
+      <div class="slide-inner comparison">
+        <h2 id="title-percorsi" tabindex="-1">Informatica applicata <em>in due percorsi.</em></h2>
+        <p class="lede">SIA significa Sistemi Informativi Aziendali. Impari a usare codice e dati per risolvere problemi reali di un’azienda.</p>
+        <div id="path-comparison" class="path-grid">
+          <article class="path" data-path="sia">
+            <h3>SIA <span>5 anni</span></h3>
+            <div class="year-bars"></div>
+            <p>Diploma al quinto anno.</p>
+          </article>
+          <article class="path" data-path="sia42">
+            <h3>SIA <span>4+2</span></h3>
+            <div class="year-bars"></div>
+            <p>Ore del primo biennio. Diploma in quattro anni, con la possibilità di proseguire in un ITS Academy.</p>
+          </article>
+        </div>
+        <div class="comparison-footer"><p>Ore settimanali di Informatica applicata. <span class="legend">Di cui in compresenza nel SIA</span></p><a class="text-link" href="#orari">Vedi i quadri orari <span class="icon icon-right" aria-hidden="true"></span></a></div>
+      </div>
+    </section>
+
+    <section id="programma" class="slide paper" data-label="Cosa si studia" data-slide-start="18" aria-labelledby="title-programma">
+      <div class="slide-inner program">
+        <h2 id="title-programma" tabindex="-1">Dal computer <em>al tuo primo progetto.</em></h2>
+        <div class="syllabus">
+          <div><span class="year">1°–2°</span><h3>Gli strumenti</h3><p>Uso del computer, Word, Excel e PowerPoint. Nei quadri orari trovi le ore di TIC e Informatica applicata per ciascun percorso.</p></div>
+          <div><span class="year">3°</span><h3>Codice e circuiti</h3><p>Binario, algoritmi, C++, Arduino, sistemi operativi e Internet. Robotica se c’è tempo o in attività extracurricolari.</p></div>
+          <div><span class="year">4°</span><h3>I dati</h3><p>Basi di dati e, se la classe ha consolidato il C++, programmazione a oggetti con Java.</p></div>
+          <div><span class="year">5°</span><h3>I sistemi</h3><p>Siti web con database, sistemi di gestione d’impresa, sicurezza, architetture e apparecchiature di rete.</p></div>
+        </div>
+        <p class="note">Gli argomenti per anno si riferiscono al SIA quinquennale. Anche AFM affronta alcuni temi, tra cui binario, algoritmi, reti e basi di dati.</p>
+      </div>
+    </section>
+
+    <section id="codice" class="slide code-slide" data-label="Correggi il bug" data-slide-start="24" aria-labelledby="title-codice">
+      <div class="slide-inner split">
+        <div>
+          <h2 id="title-codice" tabindex="-1">Il satellite ha <em>un bug.</em></h2>
+          <p class="lede">Dovrebbe trasmettere dal 50% di carica in su. Prova la regola con la batteria al 50% e correggi il confronto.</p>
+          <a class="text-link" href="https://profpako.github.io/informatica/cpp-visualizer/" target="_blank" rel="noopener">Apri il visualizzatore C++ e diagrammi di flusso <span class="icon icon-diagonal" aria-hidden="true"></span></a>
+        </div>
+        <div class="code-workbench">
+          <div class="workbench-label">C++ <span>satellite.cpp</span></div>
+          <pre aria-label="Codice C++"><code><span class="syntax-key">if</span> (batteria <span id="code-operator">&gt;</span> 50) {
+  trasmetti();
+} <span class="syntax-key">else</span> {
+  aspetta();
+}</code></pre>
+          <fieldset class="operators">
+            <legend>Scegli il confronto</legend>
+            <label><input type="radio" name="operatore" value="gt" checked><code>&gt;</code> maggiore</label>
+            <label><input type="radio" name="operatore" value="gte"><code>&gt;=</code> almeno</label>
+          </fieldset>
+          <div class="range-line"><label for="battery">Batteria</label><input id="battery" type="range" min="0" max="100" value="50"><output for="battery" id="battery-value">50%</output></div>
+          <div class="lab-foot"><button id="run-code" type="button" class="button primary">Esegui</button><p id="code-feedback" role="status">In attesa del test.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dati" class="slide paper" data-label="Interroga un database" data-slide-start="30" aria-labelledby="title-dati">
+      <div class="slide-inner split data-layout">
+        <div>
+          <h2 id="title-dati" tabindex="-1">Chi ha scelto <em>Robotica?</em></h2>
+          <p class="lede">Hai le iscrizioni ai laboratori dell’Open Day. Trova chi ha scelto Robotica e ha confermato la presenza.</p>
+          <a class="text-link" href="demo/database/index.html" target="_blank" rel="noopener">Apri il progettista di database <span class="icon icon-diagonal" aria-hidden="true"></span></a>
+        </div>
+        <div class="query-workbench">
+          <div class="filter-bar">
+            <label>Laboratorio <select id="workshop"><option value="">Tutti</option><option>Robotica</option><option>Web</option><option>Videogiochi</option></select></label>
+            <label class="check-label"><input type="checkbox" id="confirmed"> Solo confermati</label>
+          </div>
+          <pre aria-label="Query SQL di esempio"><code id="query-code">SELECT * FROM iscrizioni;</code></pre>
+          <table class="demo-table"><caption class="sr-only">Iscrizioni di esempio</caption><thead><tr><th scope="col">Nome</th><th scope="col">Laboratorio</th><th scope="col">Presenza</th></tr></thead><tbody id="query-rows"></tbody></table>
+          <p id="query-feedback" class="query-feedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="arduino" class="slide hardware" data-label="Programma una scheda Arduino" data-slide-start="36" aria-labelledby="title-arduino">
+      <div class="slide-inner hardware-layout">
+        <div class="hardware-copy">
+          <h2 id="title-arduino" tabindex="-1">Fai reagire un oggetto <em>al mondo.</em></h2>
+          <p class="lede">Con Arduino il tuo programma può leggere un sensore e accendere una luce o muovere un motore.</p>
+          <ol class="signal"><li>Sensore</li><li>Programma</li><li>Motore</li></ol>
+          <p class="note">È la stessa idea dietro un robot che rileva un ostacolo e cambia direzione.</p>
+        </div>
+        <figure class="hardware-photo">
+          <img src="assets/laboratorio.webp" alt="Attività al banco con una scheda e componenti elettronici">
+          <img class="hardware-inset" src="assets/arduino.webp" alt="Scheda Arduino Uno">
+        </figure>
+      </div>
+    </section>
+
+    <section id="progetti" class="slide projects-slide" data-label="Prova le applicazioni" data-slide-start="42" aria-labelledby="title-progetti">
+      <div class="slide-inner projects">
+        <h2 id="title-progetti" tabindex="-1">Che cosa vuoi <em>simulare?</em></h2>
+        <div class="project-layout">
+          <a class="project-feature demo-link" href="demo/orbite/index.html" data-demo="Simulatore di orbite">
+            <canvas id="orbit-canvas" width="660" height="440" aria-hidden="true"></canvas>
+            <div><h3>Metti un pianeta in orbita</h3><p>Lancia un corpo e osserva l’effetto della gravità.</p></div>
+            <span class="icon icon-diagonal" aria-hidden="true"></span>
+          </a>
+          <div class="project-list">
+            <a class="demo-link" href="demo/pallavolo/index.html" data-demo="VolleyLab"><div><h3>Allena una squadra</h3><p>Sperimenta ruoli e rotazioni della pallavolo.</p></div><span class="icon icon-diagonal" aria-hidden="true"></span></a>
+            <a class="demo-link" href="demo/parabola/index.html" data-demo="Parabola interattiva"><div><h3>Piega una parabola</h3><p>Muovi i cursori e guarda come cambia il grafico.</p></div><span class="icon icon-diagonal" aria-hidden="true"></span></a>
+            <a class="demo-link" href="demo/fisco/index.html" data-demo="Calcolatore fiscale"><div><h3>Esplora gli scaglioni</h3><p>Cambia il reddito di esempio e osserva il grafico.</p></div><span class="icon icon-diagonal" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="project-shortcuts"><a href="#binario">Sfida dei bit</a><a href="#codice">Correggi il bug</a><a href="#dati">Interroga un database</a></div>
+      </div>
+    </section>
+
+    <section id="sbocchi" class="slide paper" data-label="Dopo il diploma" data-slide-start="48" aria-labelledby="title-sbocchi">
+      <div class="slide-inner split future">
+        <div>
+          <h2 id="title-sbocchi" tabindex="-1">Dove ti porta <em>il diploma?</em></h2>
+          <dl>
+            <div><dt>In azienda</dt><dd>Software, dati, servizi digitali e sistemi per gestire il lavoro.</dd></div>
+            <div><dt>All’università o in un ITS Academy</dt><dd>Informatica, ingegneria informatica o una specializzazione tecnica.</dd></div>
+            <div><dt>Nello sviluppo di videogiochi</dt><dd>Le regole, la fisica e il gioco online sono problemi di informatica.</dd></div>
+          </dl>
+        </div>
+        <div class="game-stills">
+          <img src="assets/fortnite.webp" alt="Immagine promozionale di Fortnite">
+          <img src="assets/fc24.webp" alt="Immagine promozionale di EA Sports FC 24">
+        </div>
+      </div>
+    </section>
+
+    <section id="domande" class="slide finish" data-label="La tua prossima idea" data-slide-start="54" aria-labelledby="title-domande">
+      <div class="slide-inner final-layout">
+        <div>
+          <h2 id="title-domande" tabindex="-1">Cosa costruiresti <em>tu?</em></h2>
+          <p class="lede">Una partita più realistica, un robot o un’app per la tua squadra? Portaci la tua idea e chiedici da dove cominciare.</p>
+          <div class="actions"><a class="button primary" href="#percorsi">Rivedi i percorsi</a><a class="button secondary" href="https://www.iisminzoni.edu.it/" target="_blank" rel="noopener">Visita il sito del Minzoni <span class="icon icon-diagonal" aria-hidden="true"></span></a></div>
+        </div>
+        <div class="closing-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section id="orari" class="slide paper" data-label="Quadri orari a confronto" data-slide-start="60" aria-labelledby="title-orari">
+      <div class="slide-inner table-layout">
+        <h2 id="title-orari" tabindex="-1">Le materie <em>a confronto.</em></h2>
+        <p class="lede">Ore settimanali di TIC, Informatica applicata, Francese ed Economia Aziendale.</p>
+        <fieldset class="table-options">
+          <legend class="sr-only">Seleziona un quadro orario</legend>
+          <label><input type="radio" name="quadro" value="afm"><span>AFM</span></label>
+          <label><input type="radio" name="quadro" value="sia" checked><span>SIA 5 anni</span></label>
+          <label><input type="radio" name="quadro" value="sia42"><span>SIA 4+2</span></label>
+        </fieldset>
+        <div id="table-overview" class="table-scroll" tabindex="0" role="region" aria-label="Tabella oraria a confronto"></div>
+        <div class="comparison-footer"><p>Offerta formativa <span data-curriculum-year>2026/2027</span>. Il 4+2 riporta il primo biennio. Pot. indica il potenziamento.</p><a class="text-link" href="quadri-orari.html">Consulta tutti i quadri orari <span class="icon icon-right" aria-hidden="true"></span></a></div>
+      </div>
+    </section>
+
+    <section id="orario42" class="slide paper" data-label="Quadro orario del biennio SIA 4+2" data-slide-start="66" aria-labelledby="title-orario42">
+      <div class="slide-inner table-layout full-table">
+        <h2 id="title-orario42" tabindex="-1">Il primo biennio <em>del SIA 4+2.</em></h2>
+        <div id="table-full" class="table-scroll" tabindex="0" role="region" aria-label="Ore settimanali del primo biennio SIA 4+2"></div>
+        <div class="comparison-footer"><p>Pot. indica le ore di potenziamento.</p><a class="text-link" href="quadri-orari.html?percorso=sia42">Consulta le note del biennio <span class="icon icon-right" aria-hidden="true"></span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="deck-controls">
+    <div class="progress" role="progressbar" id="progress" aria-label="Avanzamento della presentazione" aria-valuemin="0"><span></span></div>
+    <div class="control-inner">
+      <div class="position"><span id="slide-number" class="count" aria-live="polite">01 / 12</span><span id="slide-name"></span></div>
+      <nav class="arrows" aria-label="Navigazione slide">
+        <button type="button" id="previous" class="icon-button" aria-label="Slide precedente" title="Slide precedente (←)"><span class="icon icon-left" aria-hidden="true"></span></button>
+        <button type="button" id="next" class="icon-button next-button" aria-label="Slide successiva" title="Slide successiva (→)"><span class="icon icon-right" aria-hidden="true"></span></button>
+      </nav>
+      <div class="presentation-tools">
+        <button type="button" id="notes-button" class="icon-button" aria-haspopup="dialog" title="Note relatore" aria-label="Note relatore"><span class="icon icon-notes" aria-hidden="true"></span></button>
+        <button type="button" id="fullscreen" class="icon-button" title="Schermo intero (F)" aria-label="Schermo intero" aria-pressed="false"><span class="icon icon-fullscreen" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="index-dialog" class="utility-dialog" aria-labelledby="index-title">
+    <div class="dialog-bar"><h2 id="index-title">Indice delle slide</h2><form method="dialog"><button class="icon-button" aria-label="Chiudi indice"><span class="icon icon-close" aria-hidden="true"></span></button></form></div>
+    <ol id="index-list"></ol>
+  </dialog>
+  <dialog id="notes-dialog" class="utility-dialog" aria-labelledby="notes-title">
+    <div class="dialog-bar"><h2 id="notes-title">Note relatore</h2><form method="dialog"><button class="icon-button" aria-label="Chiudi note"><span class="icon icon-close" aria-hidden="true"></span></button></form></div>
+    <p id="speaker-notes"></p>
+  </dialog>
+  <dialog id="app-dialog" class="app-dialog" aria-labelledby="app-title">
+    <div class="dialog-bar"><h2 id="app-title"></h2><a id="open-app" class="text-link" target="_blank" rel="noopener">Nuova scheda <span class="icon icon-diagonal" aria-hidden="true"></span></a><form method="dialog"><button class="icon-button" aria-label="Torna alla presentazione"><span class="icon icon-close" aria-hidden="true"></span></button></form></div>
+    <iframe id="app-frame" title="Applicazione interattiva"></iframe>
+  </dialog>
+</div>
+</body>
+</html>

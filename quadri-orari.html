@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1e54">
+  <title>Quadri orari · IIS G. Minzoni</title>
+  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="assets/quadri-orari.css">
+  <script src="assets/curriculum-offline.js" defer></script>
+  <script src="assets/curriculum.js" defer></script>
+  <script src="assets/quadri-orari.js" defer></script>
+</head>
+<body class="catalogo">
+  <header class="catalogo-header">
+    <a href="index.html">IIS G. Minzoni</a>
+    <a href="index.html#orari">Torna alla presentazione</a>
+  </header>
+  <main class="catalogo-main">
+    <h1>Quadri orari</h1>
+    <p id="origine">Ore settimanali per indirizzo e anno.</p>
+    <div class="catalogo-controlli">
+      <label>Percorso <select id="percorso" disabled></select></label>
+      <label>Anno <select id="anno" disabled></select></label>
+    </div>
+    <p id="stato-quadri" role="status">Caricamento dei quadri orari…</p>
+    <div id="quadro" class="table-scroll" tabindex="0" role="region" aria-label="Ore settimanali per disciplina"></div>
+    <ul id="note-quadro" class="catalogo-note"></ul>
+    <a id="fonte-quadro" href="https://www.iisminzoni.edu.it/open-day-2026-2027/">Offerta formativa sul sito del Minzoni</a>
+  </main>
+</body>
+</html>
