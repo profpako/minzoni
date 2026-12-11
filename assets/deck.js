@@ -155,12 +155,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       ctx.fillStyle = color;
       ctx.fillRect(Math.round(x), Math.round(y), size, size);
     };
-    ctx.fillStyle = '#102c34';
+    ctx.fillStyle = '#09173f';
     ctx.fillRect(0, 0, width, height);
     for (let i = 0; i < 94; i++) {
       const x = (i * 47 + i * i * 5) % width;
       const y = (i * 83 + i * i * 3) % height;
-      dot(x, y, i % 11 === 0 ? '#cedc8a' : '#3d6965', i % 17 === 0 ? 2 : 1);
+      dot(x, y, i % 11 === 0 ? '#ffe285' : '#38579c', i % 17 === 0 ? 2 : 1);
     }
 
     function orbit(front) {
@@ -171,13 +171,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if ((y >= 0) !== front) continue;
         const xp = 65 + x * .88 + y * .475;
         const yp = 59 - x * .475 + y * .88;
-        dot(xp, yp, front ? '#d8ff63' : '#789c59');
-        if (front) dot(xp, yp + 1, '#6c993a');
+        dot(xp, yp, front ? '#ffc600' : '#bb841b');
+        if (front) dot(xp, yp + 1, '#dc9200');
       }
     }
 
     orbit(false);
-    const palette = ['#24504d', '#3e7055', '#618d54', '#94b55f', '#bacb70', '#dbe68b'];
+    const palette = ['#102968', '#17479e', '#0958cb', '#2680ed', '#67afff', '#b6dbff'];
     for (let y = 27; y <= 92; y++) {
       for (let x = 32; x <= 98; x++) {
         const dx = (x - 65) / 33;
@@ -197,11 +197,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       '..#######@###..', '......###......', '......###......', '.....##.##.....', '.......+.......'
     ];
     satellite.forEach((row, y) => [...row].forEach((part, x) => {
-      if (part !== '.') dot(91 + x, 23 + y, part === '#' ? '#e2faac' : part === '@' ? '#4c837a' : '#fbcb71');
+      if (part !== '.') dot(91 + x, 23 + y, part === '#' ? '#ffffff' : part === '@' ? '#4484db' : '#ffc600');
     }));
     for (const [x, y] of [[15, 25], [113, 76], [29, 91]]) {
-      dot(x - 1, y, '#8ab567'); dot(x, y - 1, '#8ab567'); dot(x, y, '#edf8ae');
-      dot(x + 1, y, '#8ab567'); dot(x, y + 1, '#8ab567');
+      dot(x - 1, y, '#77aaff'); dot(x, y - 1, '#77aaff'); dot(x, y, '#ffffff');
+      dot(x + 1, y, '#77aaff'); dot(x, y + 1, '#77aaff');
     }
   }
 
@@ -210,17 +210,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     const ctx = canvas.getContext('2d');
     const x = 334;
     const y = 214;
-    ctx.fillStyle = '#0c1c23';
+    ctx.fillStyle = '#09173f';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     for (let i = 0; i < 150; i++) {
-      ctx.fillStyle = i % 7 ? '#345154' : '#92af84';
+      ctx.fillStyle = i % 7 ? '#3353a2' : '#b6dbff';
       ctx.fillRect((i * 127 + i * i * 3) % canvas.width, (i * 73 + i * i * 11) % canvas.height, 2, 2);
     }
-    for (const [radius, phase, color] of [[82, 2, '#e8cd80'], [151, .1, '#baff74'], [232, 3.5, '#6cd3bd'], [303, 5.4, '#aabfff']]) {
+    for (const [radius, phase, color] of [[82, 2, '#ffc600'], [151, .1, '#fff2b0'], [232, 3.5, '#60acff'], [303, 5.4, '#aabfff']]) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(-.36);
-      ctx.strokeStyle = '#466664';
+      ctx.strokeStyle = '#3b5695';
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.ellipse(0, 0, radius, radius * .45, 0, 0, Math.PI * 2);
