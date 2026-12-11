@@ -23,6 +23,10 @@ const Curriculum = (() => {
       for (const [materia, ore] of Object.entries(quadro.potenziamento ?? {})) {
         if (!Object.hasOwn(quadro.ore, materia) || !validaOre(ore, quadro.anni)) throw new Error('Potenziamento non valido');
       }
+      if (quadro.compresenza && (!Object.hasOwn(quadro.ore, quadro.compresenza.materia) ||
+          !Array.isArray(quadro.ore.compresenza) || !/^[A-Z]\d{3}$/.test(quadro.compresenza.docente))) {
+        throw new Error('Compresenza non valida');
+      }
     }
     return dati;
   }
@@ -55,23 +59,37 @@ const Curriculum = (() => {
     return quadro?.[tipo]?.[materia]?.[quadro.anni.indexOf(anno)] ?? null;
   }
 
+  function compresenza(dati, id, anno, materia) {
+    const quadro = sorgente(dati, id, anno);
+    if (quadro?.compresenza?.materia !== materia) return null;
+    const ore = valore(dati, id, anno, 'compresenza');
+    return ore ? { ore, docente: quadro.compresenza.docente } : null;
+  }
+
   function righe(dati, id, { compatto = false, selezione = anni(dati, id), potSeparato = false } = {}) {
     const quadro = dati.quadri[id];
     const materie = compatto ? principali : [...new Set(selezione.flatMap(anno =>
       Object.keys(sorgente(dati, id, anno).ore)))].sort((a, b) => totali.indexOf(a) - totali.indexOf(b));
     const colonne = selezione.flatMap(anno => potSeparato && quadro.potenziamento
       ? [`${anno}° anno`, `Pot. ${anno}°`] : [`${anno}° anno`]);
+    const oreVisibili = (anno, materia) => materia === 'compresenza' && sorgente(dati, id, anno).compresenza
+      ? null : valore(dati, id, anno, materia);
     return [
       ['Disciplina', ...colonne],
       ...materie.filter(materia => compatto || selezione.some(anno =>
-        valore(dati, id, anno, materia) !== null || valore(dati, id, anno, materia, 'potenziamento') !== null))
+        oreVisibili(anno, materia) !== null || valore(dati, id, anno, materia, 'potenziamento') !== null))
         .map(materia => [
           compatto && materia === 'francese' ? 'Francese' : dati.materie[materia],
           ...selezione.flatMap(anno => {
-            const ore = valore(dati, id, anno, materia);
+            const ore = oreVisibili(anno, materia);
             const pot = valore(dati, id, anno, materia, 'potenziamento');
-            if (potSeparato && quadro.potenziamento) return [ore, pot];
-            return [pot === null ? ore : ore === null ? `${pot} pot.` : `${ore} + ${pot} pot.`];
+            const insieme = compresenza(dati, id, anno, materia);
+            const testo = potSeparato || pot === null ? ore : ore === null ? `${pot} pot.` : `${ore} + ${pot} pot.`;
+            const principale = insieme && ore !== null
+              ? { ore: testo, nota: `di cui ${insieme.ore} in compresenza con il docente ${insieme.docente}` }
+              : testo;
+            if (potSeparato && quadro.potenziamento) return [principale, pot];
+            return [principale];
           }),
         ]),
     ];
@@ -98,7 +116,17 @@ const Curriculum = (() => {
       th.textContent = materia;
       riga.append(th);
       riga.classList.toggle('total', materia.startsWith('Totale'));
-      for (const valore of valori) riga.insertCell().textContent = valore ?? '—';
+      for (const valore of valori) {
+        const cella = riga.insertCell();
+        if (valore?.nota) {
+          cella.textContent = valore.ore;
+          const nota = document.createElement('small');
+          nota.textContent = valore.nota;
+          cella.append(nota);
+        } else {
+          cella.textContent = valore ?? '—';
+        }
+      }
     }
     host.replaceChildren(table);
   }
@@ -107,5 +135,5 @@ const Curriculum = (() => {
     return new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(data + 'T00:00:00Z'));
   }
 
-  return { valida, carica, anni, valore, righe, tabella, dataIt };
+  return { valida, carica, anni, valore, compresenza, righe, tabella, dataIt };
 })();

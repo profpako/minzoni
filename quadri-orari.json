@@ -134,16 +134,9 @@
       "note": [
         "Il primo biennio è comune ad AFM e SIA."
       ],
-      "noteAnni": {
-        "3": [
-          "La compresenza è prevista con il docente di Informatica (B016)."
-        ],
-        "4": [
-          "La compresenza è prevista con il docente di Informatica (B016)."
-        ],
-        "5": [
-          "La compresenza è prevista con il docente di Informatica (B016)."
-        ]
+      "compresenza": {
+        "materia": "informatica",
+        "docente": "B016"
       },
       "ore": {
         "italiano": [4, 4, 4],

@@ -38,6 +38,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       'Quadro orario del primo biennio SIA 4+2');
 
     const comparison = byId('path-comparison');
+    const legenda = byId('legend-compresenza');
+    const docente = dati.quadri.sia.compresenza?.docente;
+    if (docente) legenda.textContent = `Di cui in compresenza con il docente ${docente} nel SIA`;
     const paths = Array.from(comparison.querySelectorAll('[data-path]'));
     const hoursByPath = paths.map(({ dataset }) => Curriculum.anni(dati, dataset.path).map(anno =>
       Number(Curriculum.valore(dati, dataset.path, anno, 'informatica'))));
@@ -49,10 +52,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       bars.style.gridTemplateColumns = `repeat(${anni.length}, minmax(0, 1fr))`;
       hoursByPath[pathIndex].forEach((hours, index) => {
         const anno = anni[index];
-        const compresenza = id === 'sia' && hours ? Number(Curriculum.valore(dati, id, anno, 'compresenza')) : 0;
+        const insieme = Curriculum.compresenza(dati, id, anno, 'informatica');
+        const compresenza = Number(insieme?.ore ?? 0);
         const item = document.createElement('div');
         item.className = 'year-bar';
-        const detail = compresenza ? `, di cui ${compresenza} in compresenza` : '';
+        const detail = compresenza ? `, di cui ${compresenza} in compresenza con il docente ${insieme.docente}` : '';
         const unit = hours === 1 ? 'ora' : 'ore';
         const shared = compresenza ? `<i class="shared-fill">${compresenza}</i>` : '';
         const bar = hours ? `<span class="bar-fill"><b>${hours}</b>${shared}</span>` : '—';
