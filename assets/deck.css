@@ -29,8 +29,8 @@ button:disabled{cursor:default;opacity:.4}
 .brand{width:max-content;display:flex;gap:11px;align-items:center;text-decoration:none;font-weight:700;font-size:14px;line-height:1.15;letter-spacing:.025em}
 .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:4px;letter-spacing:0}
 .brand-logo{display:block;flex:none;width:clamp(64px,7vw,88px);height:auto}
-.topbar .brand{font-size:clamp(14px,1.3vw,19px)}
-.topbar .brand small{font-size:clamp(11px,1vw,14px)}
+header .brand{font-size:clamp(14px,1.3vw,19px)}
+header .brand small{font-size:clamp(12px,1vw,14px);color:var(--white)}
 .brand-symbol{width:30px;height:30px;display:grid;grid-template-columns:repeat(2,1fr);gap:3px;transform:rotate(-8deg)}
 .brand-symbol i{background:var(--gold)}
 .brand-symbol i:nth-child(2){background:var(--blue)}
@@ -251,7 +251,7 @@ dialog::backdrop{background:#050d28cc}
 .app-dialog iframe{border:0;width:100%;height:100%;background:#fff}
 html:not(.standalone) .topbar,html:not(.standalone) .deck-controls,html:not(.standalone) .skip-link{display:none}
 html:not(.standalone) .slide{min-height:100vh}
-@media(max-width:920px){
+@media(max-width:1100px){
   .topbar{grid-template-columns:1fr auto auto;gap:12px}
   .shortcuts{gap:16px}
 }
@@ -264,10 +264,13 @@ html:not(.standalone) .slide{min-height:100vh}
   .slide-inner{padding-block:28px}
   .slide .lede{margin-top:13px}
 }
+@media(max-width:800px){
+  .topbar{grid-template-columns:1fr auto;gap:8px}
+  .shortcuts{display:none}
+}
 @media(max-width:690px){
   :root{--edge:18px}
-  .topbar{grid-template-columns:1fr auto;gap:8px}
-  .shortcuts,#slide-name{display:none}
+  #slide-name{display:none}
   .control-inner{gap:6px}
   .position{font-size:12px}
   .slide-inner{padding-block:28px}
@@ -299,10 +302,20 @@ html:not(.standalone) .slide{min-height:100vh}
   .app-dialog .dialog-bar{gap:7px;padding:7px 9px}
   .app-dialog .text-link{font-size:13px}
 }
+@media(max-width:570px){
+  header.catalogo-header{flex-wrap:wrap;gap:0}
+}
+@media(max-width:450px){
+  .menu-button span:last-child{display:none}
+  .menu-button{padding-inline:10px}
+  .topbar,header.catalogo-header{padding-inline:10px}
+  header .brand{width:auto;gap:7px}
+  header .brand small{font-size:clamp(10.5px,3vw,12px)}
+}
 @media(max-width:360px){
   .brand-logo{width:56px}
-  .menu-button{padding-inline:9px}
-  .brand{gap:6px}
+  .topbar{padding-inline:6px;gap:4px}
+  header .brand{gap:4px}
 }
 @media(min-width:691px){
   .cover-layout{padding-block:20px}
