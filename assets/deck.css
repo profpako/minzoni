@@ -27,6 +27,7 @@ button:disabled{cursor:default;opacity:.4}
 }
 .brand{width:max-content;display:flex;gap:11px;align-items:center;text-decoration:none;font-weight:700;font-size:14px;line-height:1.15;letter-spacing:.025em}
 .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:4px;letter-spacing:0}
+.brand-logo{display:block;flex:none;width:30px;height:30px}
 .brand-symbol{width:30px;height:30px;display:grid;grid-template-columns:repeat(2,1fr);gap:3px;transform:rotate(-8deg)}
 .brand-symbol i{background:var(--lime)}
 .brand-symbol i:nth-child(2){background:#5e711f}
